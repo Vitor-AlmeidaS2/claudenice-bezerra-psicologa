@@ -65,11 +65,18 @@ costas — confirme a autorização antes de publicar.
 
 ## No ar
 
-O site está publicado no GitHub Pages:
+O site está publicado na Netlify, no domínio próprio:
 
-**https://vitor-almeidas2.github.io/claudenice-bezerra-psicologa/**
+**https://claudenicebezerra.com.br**
+
+Endereços que também chegam ao site:
+
+- `https://www.claudenicebezerra.com.br` — redireciona para o endereço acima
+- `https://claudenice-bezerra-psicologa.netlify.app` — endereço interno da Netlify
 
 Repositório: `Vitor-AlmeidaS2/claudenice-bezerra-psicologa` (público).
+Projeto na Netlify: `claudenice-bezerra-psicologa`.
+Domínio registrado no registro.br, com o DNS do próprio registro.br.
 
 ### Atualizar o site
 
@@ -79,15 +86,26 @@ Depois de mudar qualquer arquivo, rode na pasta do projeto:
 git add -A; if ($?) { git commit -m "descreva a mudanca" }; if ($?) { git push }
 ```
 
-O GitHub republica sozinho em um ou dois minutos.
+A Netlify republica sozinha em um ou dois minutos, a cada push no `main`.
 
-### Domínio próprio
+### Como o domínio está ligado
 
-Se um dia houver um domínio (ex.: `claudenicebezerra.com.br`), é só apontá-lo
-para o GitHub Pages nas configurações do repositório. Nesse caso, troque também
-o endereço que aparece em três lugares do `index.html`: `rel="canonical"`,
-`og:url` e `og:image` — são eles que montam a prévia quando o link é
-compartilhado no WhatsApp.
+No painel do registro.br, em **DNS → Configurar zona DNS** (modo avançado),
+existem dois registros apontando para a Netlify:
+
+| Nome | Tipo | Dados |
+|---|---|---|
+| (vazio, a raiz) | `A` | `75.2.60.5` |
+| `www` | `CNAME` | `claudenice-bezerra-psicologa.netlify.app.` |
+
+O `75.2.60.5` é o balanceador da Netlify. O HTTPS é emitido automaticamente
+pela Netlify (Let's Encrypt) assim que o DNS responde, e renova sozinho.
+
+Se um dia o endereço do site mudar, troque também os quatro lugares do
+`index.html` que carregam o endereço: `rel="canonical"`, `og:url`, `og:image`
+e o campo `"url"` dentro do bloco `application/ld+json` no fim do arquivo.
+Os três primeiros montam a prévia quando o link é compartilhado no WhatsApp;
+o último é o que o Google lê.
 
 ### O que não vai para o ar
 
